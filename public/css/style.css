@@ -1,0 +1,405 @@
+/* === Reset et Base === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: url('background/Background.png') center;
+    background-size: cover;
+}
+
+/* === Container Principal === */
+.container {
+    width: 1000px;
+    height: 750px;
+    border-radius: 1em;
+    padding: 2em;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+
+/* === Style Glassmorphism (réutilisable) === */
+.glass-effect {
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    background: 
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+    backdrop-filter: blur(10px);
+    position: relative;
+}
+
+.glass-effect::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0.08;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+/* === Barre du Haut === */
+.row_top {
+    width: 100%;
+    height: 80px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    background: 
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+    backdrop-filter: blur(10px);
+    border-radius: 0.75em;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1.5em;
+}
+
+.row_top::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0.08;
+    border-radius: 0.75em;
+    pointer-events: none;
+}
+
+/* === Boutons du Haut === */
+.top_btn {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    background: 
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+    backdrop-filter: blur(10px);
+    border-radius: 0.5em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.top_btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0.08;
+    border-radius: 0.5em;
+    pointer-events: none;
+}
+
+.top_btn:hover {
+    background: 
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.25) 0%, transparent 50%);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.right_btns {
+    display: flex;
+    gap: 0.75em;
+}
+
+/* === Contenu Principal === */
+.row_content {
+    display: flex;
+    gap: 1em;
+    flex: 1;
+}
+
+.row {
+    border-radius: 1em;
+    gap: 1em;
+}
+
+.row_1 {
+    flex: 0.8;
+    display: flex;
+    flex-direction: column;
+    width: calc(0.8 * 100% + 80px);
+}
+
+.row_2 {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* === Colonnes === */
+.col {
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    background: 
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+    backdrop-filter: blur(10px);
+    flex: 1;
+    border-radius: 0.75em;
+    position: relative;
+}
+
+.col::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0.08;
+    border-radius: 0.75em;
+    pointer-events: none;
+}
+
+/* === Colonne 2 (Container) === */
+.col.col_2 {
+    flex: 1.5; /* Agrandir la section du milieu (bio + boutons) */
+    display: flex;
+    flex-direction: row;
+    gap: 1em;
+    border: none;
+    background: none;
+    backdrop-filter: none;
+}
+
+.col.col_2::before {
+    display: none;
+}
+
+/* === Wrapper de Colonnes === */
+.col_wrapper {
+    flex: 0.5; /* Réduire la largeur des boutons */
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    border: none;
+}
+
+/* === Boutons de Colonnes === */
+.col_btn {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    color: #D4F0FF;
+    font-size: 1.1em;
+}
+
+.col_btn:hover {
+    background: 
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.25) 0%, transparent 50%);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+/* === Section About === */
+.col_about {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5em;
+    border: none;
+    background: none;
+    backdrop-filter: none;
+    flex: 1.5; /* Agrandir la section bio */
+}
+
+.col_about::before {
+    display: none;
+}
+
+.about_title {
+    color: #D4F0FF;
+    font-size: 1.8em;
+    font-weight: bold;
+    margin-bottom: 0.2em;
+    text-shadow: 0 2px 10px rgba(0, 225, 255, 0.3);
+}
+
+.about_content {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+
+.about_text {
+    color: rgba(212, 240, 255, 0.9);
+    font-size: 1.1em;
+    line-height: 1.5;
+    font-weight: 300;
+}
+
+/* === Section Réseaux Sociaux === */
+.col_social {
+    display: flex;
+    flex-direction: column;
+    padding: 1em;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: none;
+    backdrop-filter: none;
+    flex: 0.25; /* Augmenter légèrement la section sociale */
+}
+
+.col_social::before {
+    display: none;
+}
+
+.social_title {
+    color: #D4F0FF;
+    font-size: 1.6em;
+    font-weight: bold;
+    margin-bottom: 1.2em;
+    text-shadow: 0 2px 10px rgba(0, 225, 255, 0.3);
+}
+
+.social_icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em;
+    justify-content: center;
+}
+
+.social_btn {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    background: 
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+    backdrop-filter: blur(10px);
+    border-radius: 0.75em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.social_btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0.08;
+    border-radius: 0.75em;
+    pointer-events: none;
+}
+
+.social_btn:hover {
+    background: 
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.25) 0%, transparent 50%);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 225, 255, 0.2);
+}
+
+.social_btn svg {
+    transition: all 0.3s ease;
+}
+
+.social_btn:hover svg {
+    transform: scale(1.1);
+}
+
+/* === Photo de Profil === */
+.col:has(.Profile_picture) {
+    flex: 3.5; /* Réduire légèrement la section de la photo */
+}
+
+.Profile_picture {
+    width: 130px;
+    height: auto;
+    position: absolute;
+    bottom: 0;
+}
+
+/* === Footer === */
+.footer {
+    text-align: center;
+    color: rgb(0, 225, 255);
+}
+
+/* === Photo de Profil === */
+.col_profile {
+    flex: 3.5;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    padding: 1em 1em 0 1em;
+    overflow: visible;
+}
+
+.Profile_picture {
+    width: 180px;
+    height: auto;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 0;
+}
+
+.profile_info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    color: #D4F0FF;
+    flex: 1;
+    position: relative;
+    z-index: 2;
+    padding-left: 1em;
+    align-self: center;
+    padding-bottom: 2em;
+}
+
+.profile_name {
+    font-size: 2.5em;
+    font-weight: bold;
+    line-height: 1.2;
+    margin: 0;
+    text-shadow: 0 2px 10px rgba(0, 225, 255, 0.3);
+}
+
+.profile_subtitle {
+    font-size: 1.2em;
+    font-weight: 500;
+    opacity: 0.9;
+    margin: 0.5em 0;
+}
+
+.profile_details {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    font-size: 1.1em;
+}
+
+.profile_icon {
+    font-size: 1.3em;
+}
+
+.profile_age {
+    font-weight: 500;
+}
